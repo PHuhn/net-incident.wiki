@@ -24,5 +24,5 @@ You can run the logs load Netgear powershell script as follows:
 
   PS C:> .\LogsLoad-NG.ps1 -server ".\Express" -filePath "C:\Dat\Nsg\L\Web\Ng\NetIncidents3\logs\ng-300-2018-05-03-probe.txt" -serverId 4 -incidentTypeId 1026
 
-Thanks and good luck and help make the internet safe.
+Good luck and thanks for helping make the internet safer.
 Phil
