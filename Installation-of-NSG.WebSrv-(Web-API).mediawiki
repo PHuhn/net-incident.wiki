@@ -43,6 +43,13 @@
 
 # From ''Visual Studio 2017'' go into '''NSG.WebSrv''' and ''Publish'' the website to the ''C:\inetpub\NI_Services'' website folder.
 
+# Launch a web browser and navigate to localhost:9111 view some of the back-end data.
+#* Manage your account,
+#* All Users,
+#* Roles,
+#* Companies and server/devices,
+#* E-mail Templates.
+
 ----
 
 Instruction for install the Angular UI are [https://github.com/PHuhn/net-incident/wiki/Installation-of-Angular-net-incident here].
