@@ -9,19 +9,28 @@ This is a simple Network Incident (probes on website and routers) tracking and r
 * Includes a sample powershell script for loading incident from a device.
 
 ## Development Installation of NSG.WebSrv ##
+
 1. Always operate with least privileges (not as an administrator).  I am a developer, not an administrator.  Your team may have there own best practices that should be followed.
+
 1. Download and install [NSG.Library](https://github.com/PHuhn/NSG.Library).  The [instructions](https://github.com/PHuhn/NSG.Library/wiki/NSG.Library)
+
 1. Download **net-incident** master zip by the Clone or Download pull-down on the root folder of net-incident. I copied net-incident-master folder and pasted the folder to my development folder along side of the NSG.Library folder (you may have to delete and relink the **NSG.Library** projects, I did not have to).
+
 1. I renamed net-incident-master to Net-Incident.
-1. Download and install a WhoIs command line utility for the **server**.  I am using JWhoIs from [GNU-Win32](http://gnuwin32.sourceforge.net/packages/jwhois.htm).  I install my command in the C:\Bin\Whois folders.
+
+1. Download and install a WhoIs command line utility for the **server**.  I am using JWhoIs from [GNU-Win32](http://gnuwin32.sourceforge.net/packages/jwhois.htm).  I install my command in the C:\Bin\GnuWin32\bin folder.
+
 1. From _Windows Explorer_ clicked NetIncidents.sln, and launch _Visual Studio 2017_. I use the Community edition.
+
 1. Configure Web.Config.
    * In the _connectionStrings_ section, configure the _NetworkIncidentConnection_ item. You will most likely need to change the _Data Source_.
    * WhoIs command _Services:WhoisDir_ and _Services:WhoisCmd_
    * EMail service: the _Email:UseService_ can be _SendGrid_, _Mailgun_ or _Smtp_.  If _SMTP_ then configure the system.net mailSettings section of web.config.  If _SendGrid_ is the selected service then set the _Email:ApiKey_. If  _Mailgun_ is the selected service then set  the _Email:ApiKey_ and _Email:ApiKey_.
    * Set the _Production_ flag and the _LogLevel_.
 1. Launch the _fake-smtp-server_ by the **fake-smtp** batch script in the **NSG.Library** folder.
+
 1. Form _Visual Studio 2017_ go into the package manager command line and create the database by the following (make sure that NSG.WebSrv is selected): ` Add-Migration InitialCreate ` and ` Update-Database -verbose `
+
 1. From _Visual Studio 2017_ go into the solution properties and set **NSG.WebSrv** as the startup project.
 
 1. From _Visual Studio 2017_ go into **NSG.WebSrv** and **WebSrv_Tests** projects and set the build version desired (.Net Framework 4.6.1 default).
@@ -55,3 +64,26 @@ This is a simple Network Incident (probes on website and routers) tracking and r
 
 1. Launch application web server: Launch a command line DOS prompt and navigate to the _Net-Incident\net-incident_ root Angular application folder.  At the command line enter `ng serve`  In a browser window, navigate to _localhost:4200_
 
+## Testing of the Angular CLI net-incident application ##
+
+1. In a browser window, navigate to _localhost:4200_ and login to the application.  You will need to use _NSG Memb_ for the **Server Short Name**.  If you do not enter the **Server Short Name** a separate panel will appear.
+
+1. The _Network Incident grid_ will be empty.  Click the **+** icon to add an incident.
+
+1. You will see an empty form, except for 4 fake log records.  Check the top one and the other three should now be filtered out and the WhoIs command should populate the _NIC_, _ISP_ and _abuse e-mail address_.  If the WhoIs command was successful but could not identity the abuse e-mail address, the WhoIs output will be stored in the Notes.
+
+1. **Save** the incident and the application will return to the _Network Incident grid_.
+
+1. Repeat the previous three steps two more times.
+
+1. Edit the first network incident. 
+
+   * Click the **+** to add a note.  From the _Type_ drop-down select **Ping**.  This can some time give you a deeper name of the network. After about 10 seconds the ping command should return.  Click the Save button on the note.
+
+   * Click the **+** to add another note.  From the _Type_ drop-down select **ISP Rpt**.  This will take the template for the incident type and the data and create a JSON string containing an abuse email.  Click the Save button on the note.
+
+1. Check the Mailed checkbox and click the **Save** button and the application will return to the _Network Incident grid_.
+
+1. Repeat the previous edit step two more times.
+
+1. In a browser window, navigate to _localhost:10080_ view the _fake-smtp-server_ to see that the three incident would have been mailled.
