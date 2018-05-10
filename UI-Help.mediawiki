@@ -64,19 +64,19 @@ The ''notes'' can store a variety of information concerning an incident.  Each '
 
 == Network Incident application ==
 === Login ===
-[[File:Login.png]]
+[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Login.png]]
 
 
 === Network Incident grid ===
-[[File:Incid-Grid-Empty.png]]
+[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Grid-Empty.png]]
 
 === Network Incident detail ===
-[[File:Incid-Detail-Empty.png]]
-[[File:Incid-Detail-IP-Selected.png]]
+[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-Empty.png]]
+[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-IP-Selected.png]]
 
 === Network Incident Notes ===
-[[File:Incid-Detail-Note-Ping.png]]
-[[File:Incid-Detail-Note-Report.png]]
+[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-Note-Ping.png]]
+[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-Note-Report.png]]
 
 === Email messages ===
 
