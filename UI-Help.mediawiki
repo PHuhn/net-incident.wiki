@@ -17,3 +17,60 @@ This application gets the abuse e-mail address, NIC and ISP name by the whois co
 * ripe.net	(Réseaux IP Européens Network Coordination Centre - Europe)
 
 The individual repositories are also called Network Information Center or NIC. NIC's is the term that this applicaion uses.
+
+=== Incident Types ===
+Different types of probes/attacks can occur.  Generally the probe is testing for a vulnerability.  The base set of '''incident types''' is as follows: 
+* Unk (Unknown)
+* Multiple (Multiple Types)
+* SQL (SQL Injection)
+* PHP (PHP)
+* XSS (Cross Site Scripting)
+* VS (ViewState)
+* DIR (Directory traversal)
+* DoS (Denial-of-service attack)
+
+=== Email Templates ===
+As of now there is a one-to-one correspondence between ''incident types'' and ''email templates''.  The following is an example of an ''email template''.
+{|
+|'''Description'''
+|Multiple Types
+|-
+|'''Use Server Values'''
+|X
+|-
+|'''Subject Line'''
+|Network abuse from ${IPAddress}
+|-
+|'''Email Template'''
+|Hi\n\nStop the intrusion from your IP address ${IPAddress}.\nThe following IP address probe my network, probing for multiple vulnerabilities.\nPlease contain the following reference # in all communications: ${IncidentId}\n\n${Device}\n${ServerLocation}\nIncident times: 
+|-
+|'''Time Template'''
+|${IncidentTypeShortDesc}: ${NetworkLogDate} ${TimeZone} 
+|-
+|'''Thanks Template'''
+|\nThank you,\n${FromName}\n================ 
+|-
+|'''Log Template'''
+|\n${Log}\n-------------------------------- 
+|}
+
+=== Note Types ===
+The ''notes'' can store a variety of information concerning an incident.  Each ''note'' is of a specific type.  The following are the base ''note types'':
+* Ping (Ping)
+* WhoIs (WhoIs)
+* ISP Rpt (Abuse Report to ISP)
+* ISP Addl (Additional Communication from ISP)
+* ISP Resp (ISP Response)
+
+== Network Incident application ==
+=== Login ===
+
+
+=== Network Incident grid ===
+
+
+=== Network Incident detail ===
+
+
+=== Email messages ===
+
