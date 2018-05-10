@@ -64,13 +64,19 @@ The ''notes'' can store a variety of information concerning an incident.  Each '
 
 == Network Incident application ==
 === Login ===
+[[File:Login.png]]
 
 
 === Network Incident grid ===
-
+[[File:Incid-Grid-Empty.png]]
 
 === Network Incident detail ===
+[[File:Incid-Detail-Empty.png]]
+[[File:Incid-Detail-IP-Selected.png]]
 
+=== Network Incident Notes ===
+[[File:Incid-Detail-Note-Ping.png]]
+[[File:Incid-Detail-Note-Report.png]]
 
 === Email messages ===
 
