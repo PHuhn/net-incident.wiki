@@ -89,9 +89,28 @@ Check the desired log record, the grid will filter on the selected IP address, a
 
 To save the incident click the '''Save''' button in the right side of the footer.  The application will return to the ''Network Incident grid''.
 
-=== Network Incident Notes ===
+
+=== Editing Network Incident and Notes ===
+On the ''Network Incident grid'' click the ''Pencil'' icon to edit the network incident.
+To create a note, click the '''+''' icon on the note grid.
+From the note detail popup, on the ''Type'' drop-down, select '''Ping'''.
+After about 10 seconds the ping command should return.
+The output can sometimes give you a deeper name of the network and will tell you if the IP address is still active.
+Click the Save button on the footer of the note detail form.
+
 [[https://github.com/PHuhn/net-incident/raw/master/wiki/Incid-Detail-Note-Ping.png]]
+
+Click the '''+''' to add another note.
+From the note detail popup, on the ''Type'' drop-down select '''ISP Rpt'''.
+This will take the template for the incident type and the data and create a JSON string containing an abuse email.
+Click the Save button on the note.
+
 [[https://github.com/PHuhn/net-incident/raw/master/wiki/Incid-Detail-Note-Report.png]]
 
+Check the Mailed checkbox and click the '''Save''' button and the application will return to the ''Network Incident grid''.
+
 === Email messages ===
+In a browser window, navigate to ''localhost:10080'' view the emails mailled in the ''fake-smtp-server''.
+
 [[https://github.com/PHuhn/net-incident/raw/master/wiki/Fake-Smtp-Emails.png]]
+
