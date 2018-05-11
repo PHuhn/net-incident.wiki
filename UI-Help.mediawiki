@@ -64,19 +64,34 @@ The ''notes'' can store a variety of information concerning an incident.  Each '
 
 == Network Incident application ==
 === Login ===
-[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Login.png]]
+To login to the development server, navigate to ''localhost:4200'', and enter the registered user name and password.    You will need to use ''NSG Memb'' for the '''Server Short Name'''.  One can enter the '''Server Short Name''', or if left blank, a server selection form will appear.
 
+[[https://github.com/PHuhn/net-incident/raw/master/wiki/Login.png]]
 
 === Network Incident grid ===
-[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Grid-Empty.png]]
+Initially, the Network Incident grid will be empty.  The grid is filtered by the selected server and a combination of flags as follows:
+* Mailed
+* Closed
+* Special
+The default flag value is false.  So if all incidents are either mailed and closed, then this is what you will see.
+[[https://github.com/PHuhn/net-incident/raw/master/wiki/Incid-Grid-Empty.png]]
+
+To add an incidents, click the '''+''' icon on the upper left side of the grid.
 
 === Network Incident detail ===
-[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-Empty.png]]
-[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-IP-Selected.png]]
+The forms fields will be empty, except for any unassigned log records, located in the right side grid.  The log grid contains limited information.  If you would like to see the entire log record click on the '''>''' icon on the left side of the grid and it will reveal more information.  If you see logs that are not an incident, then you can just click the delete icon, and when the record is saved will be deleted.
+
+[[https://github.com/PHuhn/net-incident/raw/master/wiki/Incid-Detail-Empty.png]]
+
+Check the desired log record, the grid will filter on the selected IP address, and the WhoIs command should populate the ''NIC'', ''ISP'' and ''abuse e-mail address''.  If the WhoIs command was successful, but could not identity the abuse e-mail address, the output from the WhoIs will be stored in the Notes.  If multiple records were selected and you would like to report the incidents separately, just uncheck the ones not to be reported.
+
+[[https://github.com/PHuhn/net-incident/raw/master/wiki/Incid-Detail-IP-Selected.png]]
+
+To save the incident click the '''Save''' button in the right side of the footer.  The application will return to the ''Network Incident grid''.
 
 === Network Incident Notes ===
-[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-Note-Ping.png]]
-[[File:https://github.com/PHuhn/net-incident/tree/master/wiki/Incid-Detail-Note-Report.png]]
+[[https://github.com/PHuhn/net-incident/raw/master/wiki/Incid-Detail-Note-Ping.png]]
+[[https://github.com/PHuhn/net-incident/raw/master/wiki/Incid-Detail-Note-Report.png]]
 
 === Email messages ===
-
+[[https://github.com/PHuhn/net-incident/raw/master/wiki/Fake-Smtp-Emails.png]]
