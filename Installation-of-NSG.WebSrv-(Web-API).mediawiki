@@ -51,5 +51,43 @@
 #* E-mail Templates.
 
 ----
+Alternately, one can use my development web-site Powershell script to create the web-site.  The WebSite.ps1 script can be found [https://github.com/PHuhn/ProjectNami-Windows-Install-Utils ProjectNami Utilities].
+
+ PS C:\scripts> .\website.ps1 -baseDir "C:\inetpub\" -siteName NI_Services -siteUser "NT AUTHORITY\LOCAL SERVICE" -portNum "9111" -owner Phil -wordPress 0
+
+Output as follows:
+
+ C:\inetpub\ NI_Services NT AUTHORITY\LOCAL SERVICE  Phil False
+ C:\inetpub\NI_Services \Sites\NI_Services \AppPools\NI_Services NI_Services *:9111:
+  
+  
+     Directory: C:\inetpub
+  
+  
+ Mode                LastWriteTime         Length Name                                                          
+ ----                -------------         ------ ----                                                          
+ d-----        5/11/2018   9:32 AM                NI_Services                                                  
+ 
+ Name  : NI_Services
+ State : Started
+ 
+ 
+ Name         : NI_Services
+ ID           : 11
+ State        : Started
+ PhysicalPath : C:\inetpub\NI_Services
+ Bindings     : Microsoft.IIs.PowerShell.Framework.ConfigurationElement
+ 
+ set-DirPermissions, directory:  C:\inetpub\NI_Services , user:  NT AUTHORITY\LOCAL SERVICE , perm:  ReadAndExecute
+ set-DirPermissions, directory:  C:\inetpub\NI_Services , user:  Phil , perm:  FullControl
+ 
+ The NI_Services site may require additional configuration from the
+ 'Internet Information Services (IIS) Manager' console.
+ 
+ 
+ 
+ PS C:\scripts> 
+
+----
 
 Instruction for install the Angular UI are [https://github.com/PHuhn/net-incident/wiki/Installation-of-Angular-net-incident here].
