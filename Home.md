@@ -3,7 +3,7 @@ This is a simple Network Incident (probes on website and routers) tracking and r
 * Once the incidents are loaded...
   * Tracks incidents for separate devices.
   * Join multiple logs into an incident.
-  * Automatically lookup by WhoIs and get NIC, IPS and abuse email address.
+  * Automatically lookup by WhoIs and get NIC, ISP and abuse email address.
   * Track WhoIs, ping and correspondences in the notes,
   * Gernerate an initial incident report to the ISP and send it if mail service configured.
 * Includes a sample powershell script for loading incident from a device.
