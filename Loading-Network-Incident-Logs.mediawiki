@@ -24,5 +24,22 @@ You can run the logs load Netgear powershell script as follows:
 
   PS C:> .\LogsLoad-NG.ps1 -server ".\Express" -filePath "C:\Dat\Nsg\L\Web\Ng\NetIncidents3\logs\ng-300-2018-05-03-probe.txt" -serverId 4 -incidentTypeId 1026
 
+= Loading Network Incident Logs from IIS =
+
+Change directory to the location of the log script.
+
+== LogsLoad-IIS Help ==
+
+Execute the following to get full help on the load IIS logs script:
+
+  PS C:> get-help .\LogsLoad-IIS.ps1 -full
+
+== Sample LogsLoad-IIS Execution ==
+
+To load IIS logs with something like the following:
+
+  PS C:> .\LogsLoad-IIS.ps1 -server ".\Express" -filePath "C:\inetpub\logs\LogFiles\W3SVC1\u_ex180528.log" -serverId 1
+
+
 Good luck and thanks for helping make the internet safer.
 Phil
