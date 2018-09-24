@@ -4,6 +4,8 @@
 
 # Download and install [https://github.com/PHuhn/NSG.Library NSG.Library].  The installation instructions are [https://github.com/PHuhn/NSG.Library/wiki/NSG.Library here].
 
+# Download and install [https://github.com/PHuhn/NSG.PrimeNG/ NSG.PrimeNG].  The installation instructions are [https://github.com/PHuhn/NSG.PrimeNG/wiki here].
+
 # Download '''net-incident''' master zip by the Clone or Download pull-down on the root folder of net-incident. I copied net-incident-master folder and pasted the folder to my development folder along side of the NSG.Library folder (you may have to delete and relink the '''NSG.Library''' projects, I did not have to).
 
 # I renamed net-incident-master to Net-Incident.
