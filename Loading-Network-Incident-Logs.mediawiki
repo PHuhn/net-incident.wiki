@@ -1,4 +1,6 @@
-= Loading Network Incident Logs from Netgear Router =
+= Powershell scripts =
+
+== Loading Network Incident Logs from Netgear Router ==
 I have a Netgear 300 wireless router.  The router logs are available by e-mail, or logging on as the administrator and copying the logs to a text file.  I did the latter.  I saved the file as NG-300-2018-05-03.txt
 
 I ran the following batch command (text file name minus the extent of txt).  The batch file uses a GNUWin32 GREP command.
@@ -24,22 +26,67 @@ You can run the logs load Netgear powershell script as follows:
 
   PS C:> .\LogsLoad-NG.ps1 -server ".\Express" -filePath "C:\Dat\Nsg\L\Web\Ng\NetIncidents3\logs\ng-300-2018-05-03-probe.txt" -serverId 4 -incidentTypeId 1026
 
-= Loading Network Incident Logs from IIS =
+== Loading Network Incident Logs from IIS ==
 
 Change directory to the location of the log script.
 
-== LogsLoad-IIS Help ==
+=== LogsLoad-IIS Help ===
 
 Execute the following to get full help on the load IIS logs script:
 
   PS C:> get-help .\LogsLoad-IIS.ps1 -full
 
-== Sample LogsLoad-IIS Execution ==
+=== Sample LogsLoad-IIS Execution ===
 
 To load IIS logs with something like the following:
 
   PS C:> .\LogsLoad-IIS.ps1 -server ".\Express" -filePath "C:\inetpub\logs\LogFiles\W3SVC1\u_ex180528.log" -serverId 1
 
+= Python scripts =
+
+== Loading Network Incident Logs from Netgear Router ==
+
+Go to the .\NetIncidents3\logs\Py-Net-Incident folder and execute the following command (changing appropriate values):
+
+  C:\> python logs_load_ng.py --server .\Express --filePath .\data\NG-300-2018-05-03.txt --serverId 8
+
+The following is the help by passing -h option:
+
+  usage: logs_load_ng.py [-h] [--server server (.\SQLExpress)]
+                         [--dbName db_name (NetIncident2)] --filePath file_path
+                         --serverId server_id
+  Load IIS logs to database
+  optional arguments:
+    -h, --help            show this help message and exit
+    --server server ((.\SQLExpress)
+                          SQL Server instance name
+    --dbName db_name (NetIncident2))
+                          Database name
+    --filePath file_path  Full path and file name of NetGear logs
+    --serverId server_id  An integer value of the server logs that are being
+                          loaded
+
+== Loading Network Incident Logs from IIS ==
+
+Go to the .\NetIncidents3\logs\Py-Net-Incident folder and execute the following command (changing appropriate values):
+
+  C:\> python logs_load_iis.py --server .\Express --filePath .\data\iis.log --serverId 8
+
+The following is the help by passing -h option:
+
+  usage: logs_load_iis.py [-h] [--server server (.\SQLExpress)]
+                          [--dbName db_name (NetIncident2)] --filePath file_path
+                          --serverId server_id
+  Load IIS logs to database
+  optional arguments:
+    -h, --help            show this help message and exit
+    --server server ((.\SQLExpress)
+                          SQL Server instance name
+    --dbName db_name (NetIncident2))
+                          Database name
+    --filePath file_path  Full path and file name of IIS logs
+    --serverId server_id  An integer value of the server logs that are being
+                          loaded
 
 Good luck and thanks for helping make the internet safer.
 Phil
