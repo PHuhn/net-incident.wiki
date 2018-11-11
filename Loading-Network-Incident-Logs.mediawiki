@@ -42,27 +42,31 @@ To load IIS logs with something like the following:
 
   PS C:> .\LogsLoad-IIS.ps1 -server ".\Express" -filePath "C:\inetpub\logs\LogFiles\W3SVC1\u_ex180528.log" -serverId 1
 
-= Python scripts =
+= Python script =
 
 == Loading Network Incident Logs from Netgear Router ==
 
 Go to the .\NetIncidents3\logs\Py-Net-Incident folder and execute the following command (changing appropriate values):
 
-  C:\> python logs_load_ng.py --server .\Express --filePath .\data\NG-300-2018-05-03.txt --serverId 8
+  C:\> python logs_load.py --logType NG --server .\Express --filePath .\data\NG-300-2018-05-03.txt --serverId 8
 
 The following is the help by passing -h option:
 
-  usage: logs_load_ng.py [-h] [--server server (.\SQLExpress)]
-                         [--dbName db_name (NetIncident2)] --filePath file_path
-                         --serverId server_id
+  usage: logs_load.py [-h] --logType log_type (of NG or IIS)
+                      [--server server (.\SQLExpress)]
+                      [--dbName db_name (NetIncident2)] --filePath file_path
+                      --serverId server_id
   Load IIS logs to database
   optional arguments:
     -h, --help            show this help message and exit
-    --server server ((.\SQLExpress)
+    --logType log_type (of NG or IIS)
+                          A magic value defining what type of logs, values:
+                          NG/IIS
+    --server server (.\SQLExpress)
                           SQL Server instance name
     --dbName db_name (NetIncident2))
                           Database name
-    --filePath file_path  Full path and file name of NetGear logs
+    --filePath file_path  Full path and file name of IIS logs
     --serverId server_id  An integer value of the server logs that are being
                           loaded
 
@@ -70,17 +74,21 @@ The following is the help by passing -h option:
 
 Go to the .\NetIncidents3\logs\Py-Net-Incident folder and execute the following command (changing appropriate values):
 
-  C:\> python logs_load_iis.py --server .\Express --filePath .\data\iis.log --serverId 8
+  C:\> python logs_load.py --logType IIS --server .\Express --filePath .\data\iis.log --serverId 8
 
 The following is the help by passing -h option:
 
-  usage: logs_load_iis.py [-h] [--server server (.\SQLExpress)]
-                          [--dbName db_name (NetIncident2)] --filePath file_path
-                          --serverId server_id
+  usage: logs_load.py [-h] --logType log_type (of NG or IIS)
+                      [--server server (.\SQLExpress)]
+                      [--dbName db_name (NetIncident2)] --filePath file_path
+                      --serverId server_id
   Load IIS logs to database
   optional arguments:
     -h, --help            show this help message and exit
-    --server server ((.\SQLExpress)
+    --logType log_type (of NG or IIS)
+                          A magic value defining what type of logs, values:
+                          NG/IIS
+    --server server (.\SQLExpress)
                           SQL Server instance name
     --dbName db_name (NetIncident2))
                           Database name
